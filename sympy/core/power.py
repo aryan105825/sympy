@@ -403,8 +403,11 @@ class Pow(Expr):
                     return Mod(Pow(base, exp, evaluate=False), q)
 
     def _eval_is_even(self):
-        if self.exp.is_integer and self.exp.is_positive and self.base.is_integer:
-            return self.base.is_even
+        if self.exp.is_integer and self.exp.is_positive:
+            if self.base.is_integer:
+                return self.base.is_even
+            if self.base.is_rational and self.base.is_integer is False:
+                return False
 
     def _eval_is_negative(self):
         ext_neg = Pow._eval_is_extended_negative(self)
@@ -634,8 +637,11 @@ class Pow(Expr):
 
     def _eval_is_odd(self):
         if self.exp.is_integer:
-            if self.exp.is_positive and self.base.is_integer:
-                return self.base.is_odd
+            if self.exp.is_positive:
+                if self.base.is_integer:
+                    return self.base.is_odd
+                if self.base.is_rational and self.base.is_integer is False:
+                    return False
             elif self.exp.is_nonnegative and self.base.is_odd:
                 return True
             elif self.base is S.NegativeOne:
