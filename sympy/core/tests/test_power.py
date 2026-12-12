@@ -690,3 +690,18 @@ def test_issue_28219():
     assert Pow(S.Zero, -1, evaluate=False).as_real_imag() == (S.NaN, S.NaN)
     x = Symbol('x', real=True)
     assert Pow(x, -1, evaluate=False).as_real_imag() == (1/x, S.Zero)
+
+
+def test_issue_31279():
+    assert Pow(sqrt(2), 2, evaluate=False).is_even is None
+    assert Pow(sqrt(2), 2, evaluate=False).is_odd is None
+    assert Pow(sqrt(2), 3, evaluate=False).is_even is None
+    assert Pow(sqrt(2), 3, evaluate=False).is_odd is None
+    assert Pow(Rational(1, 2), 2, evaluate=False).is_even is False
+    assert Pow(Rational(1, 2), 2, evaluate=False).is_odd is False
+    n = Symbol('n', even=True)
+    m = Symbol('m', odd=True)
+    assert Pow(n, 2, evaluate=False).is_even is True
+    assert Pow(n, 2, evaluate=False).is_odd is False
+    assert Pow(m, 2, evaluate=False).is_even is False
+    assert Pow(m, 2, evaluate=False).is_odd is True
