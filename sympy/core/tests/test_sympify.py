@@ -902,3 +902,12 @@ def test_issue_27284():
 
     assert Float(numpy.float32(float('inf'))) == S.Infinity
     assert Float(numpy.float32(float('-inf'))) == S.NegativeInfinity
+
+
+def test_sympify_numpy_nan():
+    if not numpy:
+        skip("numpy not installed.")
+
+    for dtype in (numpy.float16, numpy.float32, numpy.float64, numpy.longdouble):
+        assert sympify(dtype('nan')) is S.NaN
+    assert x + numpy.float32('nan') is S.NaN
